@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Space</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #e9e3dc;
+  color: #554b45;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+#welcome {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+h1 {
+  font-size: 36px;
+  font-weight: normal;
+  letter-spacing: 2px;
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+button {
+  margin-top: 25px;
+  padding: 14px 40px;
+  background: transparent;
+  border: 1px solid #81746b;
+  color: #554b45;
+  font-family: Georgia, serif;
+  letter-spacing: 3px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #d8cec4;
+}
+
+#musicNote {
+  font-size: 12px;
+  margin-top: 20px;
+  opacity: 0.7;
+}
+
+iframe {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+#fallback {
+  display: none;
+  padding: 10px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="welcome">
+
+  <h1>A Little Space</h1>
+
+  <p>
+    Some things are better left<br>
+    in the pages of a letter.
+  </p>
+
+  <button onclick="enterWebsite()">ENTER</button>
+
+  <div id="musicNote">
+    A little music for your visit.
+  </div>
+
+  <div id="fallback">
+    <p>If the website doesn't appear below:</p>
+    <a href="https://a-letter-from-h.my.canva.site/4"
+       target="_blank">
+       Open the website here
+    </a>
+  </div>
+
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="night-letter.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function enterWebsite() {
+
+  const music = document.getElementById("bgMusic");
+
+  music.play().catch(() => {
+    document.getElementById("musicNote").textContent =
+      "Music could not start. Please check the audio file.";
+  });
+
+  document.getElementById("fallback").style.display = "block";
+
+  const website = document.createElement("iframe");
+
+  website.src =
+    "https://a-letter-from-h.my.canva.site/4";
+
+  document.body.appendChild(website);
+}
+</script>
+
+</body>
+</html>
